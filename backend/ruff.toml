@@ -1,0 +1,9 @@
+line-length = 100
+target-version = "py312"
+
+[lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[lint.flake8-bugbear]
+# FastAPIの Depends() / Query() はデフォルト引数で呼ぶのが標準の書き方なので許可する
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query"]
