@@ -2,7 +2,7 @@
 
 Open-Meteo APIを利用した天気ダッシュボード。FastAPI + Next.js のフルスタック構成。Portfolio Master Plan の Project 02。
 
-**🔗 デモ: （デプロイ後に追記）** ｜ **API: （デプロイ後に追記）**
+**🔗 デモ: https://portfolio-02-weather-dashboard.vercel.app/** ｜ **API: https://portfolio-02-weather-dashboard-api.onrender.com/docs**
 
 ## 概要
 
@@ -162,7 +162,22 @@ portfolio-02-weather-dashboard/
 
 ## スクリーンショット
 
-（デプロイ・撮影後に追記）
+### 検索結果（現在の天気＋週間予報）
+![検索結果](screenshots/02-tokyo.png)
+
+### 最近の検索（localStorage）
+![最近の検索](screenshots/03-recent.png)
+
+### 初期状態
+![初期状態](screenshots/01-initial.png)
+
+> 上記は本番環境（Vercel + Render）で実際のOpen-Meteoデータを表示した画面です。
+
+## デプロイ
+
+- フロントエンド: Vercel（Root Directory=`frontend`）
+- バックエンド: Render（Docker, Free）
+- バックエンドは無料枠のため、一定時間アクセスがないとスリープします。初回アクセスは起動に50秒ほどかかる場合があります。
 
 ## 今後の改善点
 
