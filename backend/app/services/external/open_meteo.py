@@ -30,8 +30,10 @@ class OpenMeteoClient:
     """
 
     async def _get_json(self, url: str, params: dict[str, Any]) -> dict[str, Any]:
+        # 接続レベルの一時障害には transport の retries で自動リトライする
+        transport = httpx.AsyncHTTPTransport(retries=settings.http_retries)
         try:
-            async with httpx.AsyncClient(timeout=_timeout()) as client:
+            async with httpx.AsyncClient(timeout=_timeout(), transport=transport) as client:
                 res = await client.get(url, params=params)
                 res.raise_for_status()
                 return res.json()

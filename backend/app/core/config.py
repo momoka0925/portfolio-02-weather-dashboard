@@ -18,6 +18,9 @@ class Settings(BaseSettings):
     http_timeout_write: float = 5.0
     http_timeout_pool: float = 5.0
 
+    # 接続エラー時のリトライ回数（一時的なネットワーク障害への耐性）
+    http_retries: int = 2
+
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
 
     @property
